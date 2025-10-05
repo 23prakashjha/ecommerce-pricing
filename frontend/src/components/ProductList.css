@@ -1,0 +1,222 @@
+/* Reset some default styles */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  background-color: #f5f5f5;
+  color: #333;
+}
+
+/* ---------------------
+   Navbar
+--------------------- */
+.navbar {
+  background-color: #fff;
+  padding: 1rem 2rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 1px solid #ddd;
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+}
+
+.nav-logo {
+  font-size: 1.5rem;
+  font-weight: bold;
+  color: #2c3e50;
+}
+
+.cart-section {
+  position: relative;
+  cursor: pointer;
+  font-weight: bold;
+  color: #2c3e50;
+  transition: color 0.2s ease;
+}
+
+.cart-section:hover {
+  color: #2980b9;
+}
+
+/* ---------------------
+   Cart Dropdown
+--------------------- */
+.cart-dropdown {
+  position: absolute;
+  right: 0;
+  top: 120%;
+  background: #fff;
+  padding: 1rem;
+  border: 1px solid #ddd;
+  border-radius: 6px;
+  width: 250px;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+  z-index: 100;
+}
+
+.cart-dropdown ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  max-height: 200px;
+  overflow-y: auto;
+}
+
+.cart-dropdown li {
+  padding: 0.5rem 0;
+  font-size: 0.9rem;
+  border-bottom: 1px solid #eee;
+}
+
+.cart-dropdown li:last-child {
+  border-bottom: none;
+}
+
+.cart-total {
+  margin-top: 0.75rem;
+  font-weight: bold;
+  text-align: right;
+}
+
+.empty-cart {
+  color: #999;
+  text-align: center;
+  padding: 1rem 0;
+}
+
+/* ---------------------
+   Product List Grid
+--------------------- */
+.product-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 2rem;
+  padding: 2rem;
+}
+
+/* ---------------------
+   Product Card
+--------------------- */
+.product-card {
+  background: #fff;
+  border-radius: 12px;
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.07);
+  overflow: hidden;
+  transition: transform 0.2s, box-shadow 0.3s;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 1.5rem;
+}
+
+.product-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.1);
+}
+
+.product-img {
+  width: 100%;
+  max-height: 250px;
+  object-fit: cover;
+  border-radius: 8px;
+  margin-bottom: 1rem;
+}
+
+.product-title {
+  font-size: 1.2rem;
+  margin: 0.5rem 0;
+  color: #2c3e50;
+  text-align: center;
+}
+
+.product-desc {
+  font-size: 0.9rem;
+  color: #777;
+  text-align: center;
+  margin-bottom: 1rem;
+}
+
+.discount-info {
+  font-size: 0.9rem;
+  color: #e74c3c;
+  margin-bottom: 0.5rem;
+}
+
+.price-toggle {
+  margin-bottom: 0.75rem;
+  font-size: 0.85rem;
+  text-align: center;
+}
+
+.price-toggle input {
+  margin-right: 0.5rem;
+}
+
+.price-section {
+  text-align: center;
+  margin-bottom: 1rem;
+}
+
+.price {
+  font-size: 1.2rem;
+  font-weight: bold;
+  color: #27ae60;
+}
+
+.price.discounted {
+  color: #e67e22;
+}
+
+.old-price {
+  font-size: 0.9rem;
+  text-decoration: line-through;
+  color: #aaa;
+}
+
+/* ---------------------
+   Buttons
+--------------------- */
+.add-btn {
+  background-color: #3498db;
+  color: white;
+  border: none;
+  padding: 0.6rem 1.2rem;
+  font-size: 1rem;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: background-color 0.25s;
+}
+
+.add-btn:hover {
+  background-color: #2980b9;
+}
+
+/* ---------------------
+   Responsive Fixes
+--------------------- */
+@media (max-width: 768px) {
+  .navbar {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .cart-dropdown {
+    width: 90vw;
+    right: auto;
+    left: 0;
+  }
+
+  .product-card {
+    padding: 1rem;
+  }
+
+  .product-img {
+    max-height: 200px;
+  }
+}
